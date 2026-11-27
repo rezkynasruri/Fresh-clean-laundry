@@ -1,0 +1,12 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+    --fcl-navy: #16324F;
+    --fcl-turquoise: #2EC4B6;
+    --fcl-off-white: #F7F9FC;
+}
+
+body {
+    background-color: var(--fcl-off-white);
+    color: var(--fcl-navy);
+}
