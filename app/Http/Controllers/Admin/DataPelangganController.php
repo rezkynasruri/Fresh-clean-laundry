@@ -21,7 +21,7 @@ class DataPelangganController extends Controller
             )
             ->get();
 
-        return view('admin.pelanggan.index', compact('pelanggan'));
+        return view('admin.partials.pelanggan.index', compact('pelanggan'));
     }
 
     public function create()
@@ -31,7 +31,7 @@ class DataPelangganController extends Controller
             ->select('id_user', 'username')
             ->get();
 
-        return view('admin.pelanggan.create', compact('users'));
+        return view('admin.partials.pelanggan.create', compact('users'));
     }
 
     public function store(Request $request)

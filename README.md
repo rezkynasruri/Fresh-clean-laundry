@@ -1,58 +1,147 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Fresh Clean Laundry
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Sistem Informasi Manajemen Laundry Berbasis Web**
 
-## About Laravel
+Fresh Clean Laundry merupakan aplikasi berbasis web yang dikembangkan sebagai proyek akhir tugas sekolah semester ganjil. Aplikasi ini dirancang untuk membantu pengelolaan operasional usaha laundry, mulai dari manajemen pelanggan, layanan, transaksi, pembayaran, hingga pemantauan proses laundry.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Project ini dibangun menggunakan Laravel dengan database MySQL dan Bootstrap sebagai pendukung antarmuka.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tujuan Project
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Membangun sistem informasi laundry yang dapat membantu pengelolaan operasional usaha secara lebih terstruktur, mempermudah pencatatan transaksi, serta menyediakan informasi yang dibutuhkan oleh admin dan pelanggan.
 
-## Learning Laravel
+## Fitur Aplikasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Manajemen Admin
+- Dashboard admin.
+- Manajemen data pelanggan.
+- Manajemen data layanan.
+- Manajemen pengguna.
+- Manajemen transaksi.
+- Pengelolaan pembayaran.
+- Pemantauan proses laundry.
+- Laporan data pelanggan.
+- Laporan data layanan.
+- Laporan data transaksi.
+- Laporan pembayaran.
+- Laporan proses laundry.
+- Fitur cetak laporan.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Manajemen Akun
+- Login admin dan pelanggan.
+- Pembagian hak akses berdasarkan role.
+- Pendaftaran akun pelanggan secara mandiri.
+- Pembuatan akun pelanggan oleh admin.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+*Catatan: Fitur autentikasi dan pendaftaran akun masih dalam tahap penyempurnaan.*
 
-## Agentic Development
+### Antarmuka
+- Sidebar navigasi admin.
+- Layout halaman yang konsisten.
+- Tampilan responsif.
+- Komponen antarmuka menggunakan Bootstrap 5.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Teknologi yang Digunakan
 
-```bash
-composer require laravel/boost --dev
+| Teknologi | Kegunaan |
+|---|---|
+| PHP | Bahasa pemrograman backend |
+| Laravel | Framework aplikasi |
+| MySQL | Sistem manajemen database |
+| Bootstrap 5 | Framework CSS |
+| HTML | Struktur halaman |
+| CSS | Pengaturan tampilan |
+| JavaScript | Interaksi antarmuka |
+| Git & GitHub | Version control |
 
-php artisan boost:install
-```
+## Persyaratan Sistem
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- PHP yang kompatibel dengan versi Laravel project.
+- Composer.
+- MySQL.
+- Web browser.
+- Git.
 
-## Contributing
+Disarankan menggunakan Laragon sebagai lingkungan pengembangan lokal di Windows.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Instalasi dan Menjalankan Project
 
-## Code of Conduct
+1. Clone repository:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```bash
+   git clone https://github.com/rezkynasruri/Fresh-clean-laundry.git
+   ```
 
-## Security Vulnerabilities
+2. Masuk ke direktori project:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```bash
+   cd Fresh-clean-laundry
+   ```
 
-## License
+3. Install dependency:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```bash
+   composer install
+   ```
+
+4. Salin file konfigurasi:
+
+   ```bash
+   copy .env.example .env
+   ```
+
+5. Buat application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+6. Buat database MySQL dengan nama:
+
+   ```text
+   db_fresh_clean_laundry
+   ```
+
+7. Sesuaikan konfigurasi database pada file `.env`.
+
+8. Import struktur dan data database dari file SQL project.
+
+9. Jalankan server Laravel:
+
+   ```bash
+   php artisan serve
+   ```
+
+10. Buka aplikasi melalui browser:
+
+   ```text
+   http://127.0.0.1:8000
+   ```
+
+## Tahapan Pengembangan
+
+Project ini dikembangkan melalui beberapa tahapan:
+
+- F1: Analisis permasalahan.
+- F2: Analisis kebutuhan sistem.
+- F3: Konsep pengembangan sistem.
+- F4: Perancangan antarmuka dan sistem.
+- F5: Implementasi aplikasi.
+
+## Pengembang
+
+**Rezky Nasruri**
+
+GitHub: [rezkynasruri](https://github.com/rezkynasruri)
+
+Repository: [Fresh Clean Laundry](https://github.com/rezkynasruri/Fresh-clean-laundry)
+
+## Status Project
+
+Project Akhir Tugas Sekolah Semester Ganjil.
+
+Saat ini project berada pada tahap implementasi dan penyempurnaan fitur.
+
+---
+
+Project ini dikembangkan sebagai bagian dari pembelajaran dan penerapan kompetensi Rekayasa Perangkat Lunak.
