@@ -1,80 +1,84 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Laporan Data Layanan</title>
+@extends('layouts.admin')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-        }
+@section('title', 'Laporan Data Layanan')
+@section('page-heading', 'Laporan Data Layanan')
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/laporan.css') }}">
+@endpush
+@push('styles')
 
-        h2, p {
-            text-align: center;
-        }
+@endpush
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
-        }
+@section('content')
 
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: left;
-        }
+<div class="container-fluid">
 
-        th {
-            background: #eeeeee;
-        }
+    {{-- Tombol Cetak --}}
+    <div class="d-flex justify-content-end mb-3 no-print">
+        <button type="button"
+                class="btn btn-admin-primary"
+                onclick="window.print()">
+            Cetak Laporan
+        </button>
+    </div>
 
-        @media print {
-            .no-print {
-                display: none;
-            }
-        }
-    </style>
-</head>
-<body>
+    {{-- Header Laporan --}}
+    <div class="report-header">
+        <h2>FRESH CLEAN LAUNDRY</h2>
+        <p>LAPORAN DATA LAYANAN</p>
+    </div>
 
-    <h2>FRESH CLEAN LAUNDRY</h2>
-    <p>LAPORAN DATA LAYANAN</p>
+    {{-- Tabel Laporan --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
 
-    <button class="no-print" onclick="window.print()">
-        Cetak Laporan
-    </button>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle admin-table mb-0">
 
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Nama Layanan</th>
-                <th>Jenis Harga</th>
-                <th>Harga</th>
-                <th>Estimasi Hari</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Layanan</th>
+                            <th>Jenis Harga</th>
+                            <th>Harga</th>
+                            <th>Estimasi Hari</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
 
-        <tbody>
-            @forelse ($data as $layanan)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $layanan->nama_layanan }}</td>
-                    <td>{{ $layanan->jenis_harga }}</td>
-                    <td>Rp{{ number_format($layanan->harga, 0, ',', '.') }}</td>
-                    <td>{{ $layanan->estimasi_hari ?? '-' }}</td>
-                    <td>{{ $layanan->status_aktif ? 'Aktif' : 'Tidak Aktif' }}</td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="6">Belum ada data layanan.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                    <tbody>
+                        @forelse ($data as $layanan)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $layanan->nama_layanan }}</td>
+                                <td>{{ $layanan->jenis_harga }}</td>
+                                <td>
+                                    Rp{{ number_format($layanan->harga, 0, ',', '.') }}
+                                </td>
+                                <td>{{ $layanan->estimasi_hari ?? '-' }}</td>
+                                <td>
+                                    @if ($layanan->status_aktif)
+                                        <span class="badge bg-success">Aktif</span>
+                                    @else
+                                        <span class="badge bg-secondary">Tidak Aktif</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    Belum ada data layanan.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
 
-</body>
-</html>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection

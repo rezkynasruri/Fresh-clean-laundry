@@ -1,0 +1,131 @@
+/* Layout Admin */
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--fc-navy);
+    color: var(--fc-white);
+    padding: 20px;
+}
+
+.admin-sidebar a {
+    display: block;
+    color: var(--fc-white);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+    background-color: var(--fc-turquoise);
+    color: var(--fc-navy);
+}
+
+/* Area Konten */
+.admin-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+/* Navbar */
+.admin-navbar {
+    background-color: var(--fc-white);
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--fc-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Judul Halaman */
+.admin-page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--fc-navy);
+    margin-bottom: 20px;
+}
+
+/* Tabel */
+.admin-table {
+    background-color: var(--fc-white);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.admin-table th {
+    background-color: var(--fc-navy);
+    color: var(--fc-white);
+    padding: 14px;
+}
+
+.admin-table td {
+    padding: 12px 14px;
+    vertical-align: middle;
+}
+
+/* Tombol */
+.btn-admin-primary {
+    background-color: var(--fc-navy);
+    color: var(--fc-white);
+    border: none;
+    padding: 9px 18px;
+    border-radius: 7px;
+}
+
+.btn-admin-primary:hover {
+    background-color: var(--fc-turquoise);
+    color: var(--fc-navy);
+}
+
+/* Kartu Dashboard */
+.admin-card {
+    background-color: var(--fc-white);
+    border: 1px solid var(--fc-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-content {
+    background-color: #F7F9FC;
+    color: #263548;
+}
+
+.admin-content p {
+    color: #263548;
+    font-size: 16px;
+}
+
+/* Tabel Data Admin */
+.admin-table {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--fc-white);
+}
+
+.admin-table thead th {
+    background-color: var(--fc-navy);
+    color: var(--fc-white);
+    white-space: nowrap;
+    font-weight: 600;
+    padding: 14px;
+}
+
+.admin-table tbody td {
+    padding: 14px;
+    color: var(--fc-text);
+}

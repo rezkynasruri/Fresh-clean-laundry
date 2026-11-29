@@ -1,0 +1,59 @@
+/* Layout Pelanggan */
+.pelanggan-container {
+    min-height: 100vh;
+    background-color: var(--fc-off-white);
+}
+
+/* Navbar Pelanggan */
+.pelanggan-navbar {
+    background-color: var(--fc-navy);
+    color: var(--fc-white);
+    padding: 16px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pelanggan-navbar a {
+    color: var(--fc-white);
+    text-decoration: none;
+}
+
+/* Area Konten */
+.pelanggan-content {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Judul Halaman */
+.pelanggan-page-title {
+    color: var(--fc-navy);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Kartu */
+.pelanggan-card {
+    background-color: var(--fc-white);
+    border: 1px solid var(--fc-border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+/* Tombol */
+.btn-pelanggan-primary {
+    background-color: var(--fc-turquoise);
+    color: var(--fc-navy);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.btn-pelanggan-primary:hover {
+    background-color: var(--fc-navy);
+    color: var(--fc-white);
+}

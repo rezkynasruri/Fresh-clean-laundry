@@ -1,43 +1,84 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pengguna - Fresh Clean Laundry</title>
-</head>
-<body>
+@extends('layouts.admin')
 
-    <h1>Data Pengguna</h1>
-    <a href="{{ url('/admin/pengguna/tambah') }}">
-    + Tambah Pengguna
-</a>
-    <p>Manajemen akun pengguna Fresh Clean Laundry.</p>
+@section('title', 'Manajemen Pengguna')
+@section('page-heading', 'Manajemen Pengguna')
 
-    <table border="1" cellpadding="10" cellspacing="0">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Username</th>
-                <th>Role</th>
-                <th>Tanggal Dibuat</th>
-            </tr>
-        </thead>
+@section('content')
 
-        <tbody>
-            @forelse ($pengguna as $user)
-                <tr>
-                    <td>{{ $user->id_user }}</td>
-                    <td>{{ $user->username }}</td>
-                    <td>{{ $user->role }}</td>
-                    <td>{{ $user->created_at }}</td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4">Belum ada data pengguna.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+<div class="container-fluid">
 
-</body>
-</html>
+    {{-- Judul Halaman --}}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="admin-page-title mb-1">Manajemen Pengguna</h1>
+            <p class="text-muted mb-0">
+                Manajemen akun pengguna Fresh Clean Laundry.
+            </p>
+        </div>
+
+        <a href="{{ url('/admin/pengguna/tambah') }}"
+           class="btn btn-admin-primary">
+            + Tambah Pengguna
+        </a>
+    </div>
+
+    {{-- Daftar Pengguna --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <div class="mb-4">
+                <h5 class="fw-bold">Daftar Pengguna</h5>
+                <p class="text-muted mb-0">
+                    Manajemen akun pengguna Fresh Clean Laundry.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle admin-table mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Peran</th>
+                            <th>Tanggal Dibuat</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse ($pengguna as $user)
+                            <tr>
+                                <td>{{ $user->id_user }}</td>
+
+                                <td class="fw-semibold">
+                                    {{ $user->username }}
+                                </td>
+
+                                <td>
+                                    <span class="badge {{ $user->role === 'admin' ? 'bg-primary' : 'bg-success' }}">
+                                        {{ ucfirst($user->role) }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ $user->created_at }}
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">
+                                    Belum ada data pengguna.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection

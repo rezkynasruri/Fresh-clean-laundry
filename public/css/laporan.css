@@ -1,0 +1,59 @@
+/* Header Laporan */
+.report-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.report-header h2 {
+    font-weight: 700;
+    color: var(--fc-navy);
+}
+
+.report-header p {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Tampilan Cetak */
+@media print {
+    .admin-sidebar,
+    .admin-navbar,
+    .no-print {
+        display: none !important;
+    }
+
+    .admin-container,
+    .admin-main,
+    .admin-content {
+        display: block !important;
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .report-header h2,
+    .report-header p {
+        color: black !important;
+    }
+
+    .admin-table thead th {
+        background: #eeeeee !important;
+        color: black !important;
+        border: 1px solid black !important;
+    }
+
+    .admin-table td {
+        border: 1px solid black !important;
+    }
+
+    @page {
+        margin: 15mm;
+    }
+}

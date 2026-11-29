@@ -1,0 +1,166 @@
+/* Pengaturan dasar halaman */
+body {
+    background-color: #F7F9FC;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+.login-header {
+    background-color: #16324F;
+    color: white;
+    min-height: 150px;
+    border-radius: 25px;
+    margin: 23px 16px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Judul utama pada header */
+.login-header h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+/* Subjudul atau deskripsi singkat pada header */
+.login-header p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Login Card */
+.login-card {
+    background-color: white;
+    width: calc(100% - 48px);
+    max-width: 1240px;
+    margin: 0 auto 40px;
+    padding: 35px 53px 50px;
+    border-radius: 25px;
+}
+
+/* Judul di dalam kartu login */
+.login-title {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+/* Teks deskripsi di bawah judul kartu login */
+.login-description {
+    font-size: 20px;
+    margin-bottom: 35px;
+}
+
+/* Form */
+.form-label {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+/* Kolom input teks dan password */
+.form-control {
+    height: 75px;
+    border: none;
+    background-color: #F7F9FC;
+    border-radius: 25px;
+    padding: 0 27px;
+    font-size: 18px;
+}
+
+/* Efek garis tepi saat kolom input diklik */
+.form-control:focus {
+    background-color: #F7F9FC;
+    box-shadow: 0 0 0 2px #2EC4B6;
+}
+
+/* Pembungkus input password untuk posisi tombol lihat/sembunyikan */
+.password-wrapper {
+    position: relative;
+}
+
+/* Ruang tambahan di sisi kanan input password agar tidak tertumpuk ikon */
+.password-wrapper .form-control {
+    padding-right: 65px;
+}
+
+/* Tombol ikon mata untuk lihat/sembunyikan password */
+.toggle-password {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #16324F;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Login Button */
+.btn-login {
+    height: 75px;
+    width: 100%;
+    background-color: #2EC4B6;
+    border: none;
+    border-radius: 25px;
+    font-size: 24px;
+    font-weight: 600;
+    color: black;
+    margin-top: 5px;
+}
+
+/* Perubahan warna tombol login saat kursor diarahkan */
+.btn-login:hover {
+    background-color: #25B5A8;
+    color: black;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    /* Penyesuaian ukuran header di layar kecil */
+    .login-header {
+        min-height: 110px;
+        margin: 15px 12px;
+        border-radius: 18px;
+    }
+
+    /* Penyesuaian ukuran judul header di layar kecil */
+    .login-header h1 {
+        font-size: 25px;
+    }
+
+    /* Penyesuaian ukuran dan padding kartu login di layar kecil */
+    .login-card {
+        width: calc(100% - 24px);
+        padding: 28px 20px;
+        border-radius: 18px;
+    }
+
+    /* Penyesuaian ukuran judul kartu login di layar kecil */
+    .login-title {
+        font-size: 24px;
+    }
+
+    /* Penyesuaian ukuran deskripsi kartu login di layar kecil */
+    .login-description {
+        font-size: 16px;
+    }
+
+    /* Penyesuaian ukuran label form di layar kecil */
+    .form-label {
+        font-size: 16px;
+    }
+
+    /* Penyesuaian tinggi dan ukuran teks input di layar kecil */
+    .form-control {
+        height: 60px;
+        font-size: 16px;
+    }
+
+    /* Penyesuaian tinggi dan ukuran teks tombol login di layar kecil */
+    .btn-login {
+        height: 60px;
+        font-size: 20px;
+    }
+}

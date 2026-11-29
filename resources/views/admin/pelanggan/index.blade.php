@@ -1,44 +1,66 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Data Pelanggan</title>
-</head>
-<body>
-    <h1>Data Pelanggan</h1>
+@extends('layouts.admin')
 
-    <a href="{{ url('/admin/pelanggan/tambah') }}">
-        + Tambah Pelanggan
-    </a>
+@section('title', 'Data Pelanggan')
+@section('page-heading', 'Data Pelanggan')
 
-    <br><br>
+@section('content')
 
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nama Pelanggan</th>
-                <th>No. HP</th>
-                <th>Alamat</th>
-                <th>Username</th>
-            </tr>
-        </thead>
+<div class="container-fluid">
 
-        <tbody>
-            @forelse ($pelanggan as $data)
-                <tr>
-                    <td>{{ $data->id_pelanggan }}</td>
-                    <td>{{ $data->nama_pelanggan }}</td>
-                    <td>{{ $data->no_hp ?? '-' }}</td>
-                    <td>{{ $data->alamat ?? '-' }}</td>
-                    <td>{{ $data->username ?? '-' }}</td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5">Belum ada data pelanggan.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</body>
-</html>
+    {{-- Judul Halaman --}}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="admin-page-title mb-1">Data Pelanggan</h1>
+            <p class="text-muted mb-0">Kelola data pelanggan Fresh Clean Laundry.</p>
+        </div>
+
+        <a href="{{ url('/admin/pelanggan/tambah') }}"
+           class="btn btn-admin-primary">
+            + Tambah Pelanggan
+        </a>
+    </div>
+
+    {{-- Tabel Pelanggan --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle admin-table mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Pelanggan</th>
+                            <th>No. HP</th>
+                            <th>Alamat</th>
+                            <th>Username</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse ($pelanggan as $data)
+                            <tr>
+                                <td>{{ $data->id_pelanggan }}</td>
+                                <td>{{ $data->nama_pelanggan }}</td>
+                                <td>{{ $data->no_hp ?? '-' }}</td>
+                                <td>{{ $data->alamat ?? '-' }}</td>
+                                <td>{{ $data->username ?? '-' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Belum ada data pelanggan.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection

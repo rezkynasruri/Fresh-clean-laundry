@@ -1,0 +1,45 @@
+/* Warna utama Fresh Clean */
+:root {
+    --fc-navy: #16324F;
+    --fc-turquoise: #2EC4B6;
+    --fc-off-white: #F7F9FC;
+    --fc-white: #FFFFFF;
+    --fc-text: #263548;
+    --fc-border: #DDE3EA;
+}
+
+/* Pengaturan umum */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--fc-off-white);
+    color: var(--fc-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--fc-navy);
+    font-weight: 700;
+}
+
+a {
+    color: var(--fc-navy);
+}
+
+a:hover {
+    color: #167F76;
+}
+
+/* Komponen umum */
+.fc-card {
+    background-color: var(--fc-white);
+    border: 1px solid var(--fc-border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.fc-title {
+    color: var(--fc-navy);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}

@@ -1,44 +1,88 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Data Pembayaran</title>
-</head>
-<body>
-    <h1>Data Pembayaran</h1>
+@extends('layouts.admin')
 
-    <a href="/admin/pembayaran/tambah">+ Tambah Pembayaran</a>
-    <br><br>
-    <a href="/admin/transaksi">Kembali ke Transaksi</a>
+@section('title', 'Data Pembayaran')
+@section('page-heading', 'Data Pembayaran')
 
-    <br><br>
+@section('content')
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID Pembayaran</th>
-                <th>Kode Transaksi</th>
-                <th>Tanggal</th>
-                <th>Total Bayar</th>
-                <th>Metode</th>
-            </tr>
-        </thead>
+<div class="container-fluid">
 
-        <tbody>
-            @forelse ($pembayaran as $data)
-                <tr>
-                    <td>{{ $data->id_pembayaran }}</td>
-                    <td>{{ $data->kode_transaksi }}</td>
-                    <td>{{ $data->tanggal_pembayaran }}</td>
-                    <td>Rp{{ number_format($data->total_bayar, 0, ',', '.') }}</td>
-                    <td>{{ strtoupper($data->metode_pembayaran) }}</td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5">Belum ada data pembayaran.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</body>
-</html>
+    {{-- Judul Halaman --}}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="admin-page-title mb-1">Data Pembayaran</h1>
+            <p class="text-muted mb-0">
+                Kelola pembayaran Fresh Clean Laundry.
+            </p>
+        </div>
+
+        <a href="{{ url('/admin/pembayaran/tambah') }}"
+           class="btn btn-admin-primary">
+            + Tambah Pembayaran
+        </a>
+    </div>
+
+    {{-- Tombol Kembali --}}
+    <div class="mb-3">
+        <a href="{{ url('/admin/transaksi') }}"
+           class="btn btn-outline-secondary">
+            ← Kembali ke Transaksi
+        </a>
+    </div>
+
+    {{-- Tabel Pembayaran --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle admin-table mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>ID Pembayaran</th>
+                            <th>Kode Transaksi</th>
+                            <th>Tanggal</th>
+                            <th>Total Bayar</th>
+                            <th>Metode</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @forelse ($pembayaran as $data)
+                            <tr>
+                                <td>{{ $data->id_pembayaran }}</td>
+
+                                <td class="fw-semibold">
+                                    {{ $data->kode_transaksi }}
+                                </td>
+
+                                <td>{{ $data->tanggal_pembayaran }}</td>
+
+                                <td>
+                                    Rp{{ number_format($data->total_bayar, 0, ',', '.') }}
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-primary">
+                                        {{ strtoupper($data->metode_pembayaran) }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Belum ada data pembayaran.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection

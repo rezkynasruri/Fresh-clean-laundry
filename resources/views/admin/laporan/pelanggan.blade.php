@@ -1,76 +1,70 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Laporan Data Pelanggan</title>
+@extends('layouts.admin')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-        }
+@section('title', 'Laporan Data Pelanggan')
+@section('page-heading', 'Laporan Data Pelanggan')
 
-        h2, p {
-            text-align: center;
-        }
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/laporan.css') }}">
+@endpush
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
-        }
+@section('content')
 
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: left;
-        }
+<div class="container-fluid">
 
-        th {
-            background: #eeeeee;
-        }
+    {{-- Tombol Cetak --}}
+    <div class="d-flex justify-content-end mb-3 no-print">
+        <button type="button"
+                class="btn btn-admin-primary"
+                onclick="window.print()">
+            Cetak Laporan
+        </button>
+    </div>
 
-        @media print {
-            .no-print {
-                display: none;
-            }
-        }
-    </style>
-</head>
-<body>
+    {{-- Header Laporan --}}
+    <div class="report-header">
+        <h2>FRESH CLEAN LAUNDRY</h2>
+        <p>LAPORAN DATA PELANGGAN</p>
+    </div>
 
-    <h2>FRESH CLEAN LAUNDRY</h2>
-    <p>LAPORAN DATA PELANGGAN</p>
+    {{-- Tabel Laporan --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
 
-    <button class="no-print" onclick="window.print()">
-        Cetak Laporan
-    </button>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle admin-table mb-0">
 
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Nama Pelanggan</th>
-                <th>No. HP</th>
-                <th>Alamat</th>
-            </tr>
-        </thead>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Pelanggan</th>
+                            <th>No. HP</th>
+                            <th>Alamat</th>
+                        </tr>
+                    </thead>
 
-        <tbody>
-            @forelse ($data as $pelanggan)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $pelanggan->nama_pelanggan }}</td>
-                    <td>{{ $pelanggan->no_hp ?? '-' }}</td>
-                    <td>{{ $pelanggan->alamat ?? '-' }}</td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4">Belum ada data pelanggan.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                    <tbody>
+                        @forelse ($data as $pelanggan)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $pelanggan->nama_pelanggan }}</td>
+                                <td>{{ $pelanggan->no_hp ?? '-' }}</td>
+                                <td>{{ $pelanggan->alamat ?? '-' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Belum ada data pelanggan.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
 
-</body>
-</html>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection
