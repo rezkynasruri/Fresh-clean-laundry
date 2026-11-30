@@ -1,18 +1,25 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Pembayaran</title>
-</head>
-<body>
-    <h1>Tambah Pembayaran</h1>
+@extends('layouts.admin')
 
-    <a href="/admin/pembayaran">Kembali</a>
+@section('title', 'Tambah Pembayaran')
+@section('page-heading', 'Data Pembayaran')
 
+@section('content')
+
+<div class="container-fluid">
+
+    {{-- Judul Halaman --}}
+    <div class="mb-4">
+        <h1 class="admin-page-title mb-1">Tambah Pembayaran</h1>
+        <p class="text-muted mb-0">
+            Catat pembayaran transaksi Fresh Clean Laundry.
+        </p>
+    </div>
+
+    {{-- Validasi --}}
     @if ($errors->any())
-        <div>
+        <div class="alert alert-danger">
             <strong>Terjadi kesalahan:</strong>
-            <ul>
+            <ul class="mb-0">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -20,47 +27,107 @@
         </div>
     @endif
 
-    <form action="/admin/pembayaran" method="POST">
-        @csrf
+    {{-- Form Pembayaran --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
 
-        <label>Transaksi</label><br>
-        <select name="id_transaksi" required>
-            <option value="">-- Pilih Transaksi --</option>
+            <form action="{{ url('/admin/pembayaran') }}" method="POST">
+                @csrf
 
-            @foreach ($transaksi as $data)
-                <option value="{{ $data->id_transaksi }}"
-                    {{ old('id_transaksi') == $data->id_transaksi ? 'selected' : '' }}>
-                    {{ $data->kode_transaksi }}
-                    - Tagihan Rp{{ number_format($data->total_tagihan, 0, ',', '.') }}
-                </option>
-            @endforeach
-        </select>
+                {{-- Pilih Transaksi --}}
+                <div class="mb-3">
+                    <label for="id_transaksi" class="form-label">
+                        Transaksi
+                    </label>
 
-        <br><br>
+                    <select
+                        name="id_transaksi"
+                        id="id_transaksi"
+                        class="form-select"
+                        required
+                    >
+                        <option value="">-- Pilih Transaksi --</option>
 
-        <label>Jumlah Pembayaran</label><br>
-        <input
-            type="number"
-            name="total_bayar"
-            min="1"
-            step="0.01"
-            value="{{ old('total_bayar') }}"
-            required
-        >
+                        @foreach ($transaksi as $data)
+                            <option
+                                value="{{ $data->id_transaksi }}"
+                                {{ old('id_transaksi') == $data->id_transaksi ? 'selected' : '' }}
+                            >
+                                {{ $data->kode_transaksi }}
+                                - Tagihan Rp{{ number_format($data->total_tagihan, 0, ',', '.') }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
 
-        <br><br>
+                {{-- Jumlah Pembayaran --}}
+                <div class="mb-3">
+                    <label for="total_bayar" class="form-label">
+                        Jumlah Pembayaran
+                    </label>
 
-        <label>Metode Pembayaran</label><br>
-        <select name="metode_pembayaran" required>
-            <option value="">-- Pilih Metode --</option>
-            <option value="tunai">Tunai</option>
-            <option value="transfer">Transfer</option>
-            <option value="qris">QRIS</option>
-        </select>
+                    <input
+                        type="number"
+                        name="total_bayar"
+                        id="total_bayar"
+                        class="form-control"
+                        min="1"
+                        step="0.01"
+                        value="{{ old('total_bayar') }}"
+                        required
+                    >
+                </div>
 
-        <br><br>
+                {{-- Metode Pembayaran --}}
+                <div class="mb-4">
+                    <label for="metode_pembayaran" class="form-label">
+                        Metode Pembayaran
+                    </label>
 
-        <button type="submit">Simpan Pembayaran</button>
-    </form>
-</body>
-</html>
+                    <select
+                        name="metode_pembayaran"
+                        id="metode_pembayaran"
+                        class="form-select"
+                        required
+                    >
+                        <option value="">-- Pilih Metode --</option>
+
+                        <option value="tunai"
+                            {{ old('metode_pembayaran') == 'tunai' ? 'selected' : '' }}>
+                            Tunai
+                        </option>
+
+                        <option value="transfer"
+                            {{ old('metode_pembayaran') == 'transfer' ? 'selected' : '' }}>
+                            Transfer
+                        </option>
+
+                        <option value="qris"
+                            {{ old('metode_pembayaran') == 'qris' ? 'selected' : '' }}>
+                            QRIS
+                        </option>
+                    </select>
+                </div>
+
+                {{-- Tombol --}}
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-admin-primary">
+                        Simpan Pembayaran
+                    </button>
+
+                    <a href="{{ url('/admin/pembayaran') }}"
+                       class="btn btn-outline-secondary">
+                        Kembali
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection

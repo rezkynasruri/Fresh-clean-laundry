@@ -1,102 +1,155 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Detail Transaksi</title>
-</head>
-<body>
-    <h1>Detail Transaksi</h1>
+@extends('layouts.admin')
 
-    <a href="/admin/transaksi">Kembali ke Daftar Transaksi</a>
+@section('title', 'Detail Transaksi')
+@section('page-heading', 'Data Transaksi')
 
-    <hr>
+@section('content')
 
-    <h3>Informasi Transaksi</h3>
+<div class="container-fluid">
 
-    <table cellpadding="8">
-        <tr>
-            <td>Kode Transaksi</td>
-            <td>: {{ $transaksi->kode_transaksi }}</td>
-        </tr>
-        <tr>
-            <td>Nama Pelanggan</td>
-            <td>: {{ $transaksi->nama_pelanggan }}</td>
-        </tr>
-        <tr>
-            <td>Admin</td>
-            <td>: {{ $transaksi->username }}</td>
-        </tr>
-        <tr>
-            <td>Tanggal Transaksi</td>
-            <td>: {{ $transaksi->tanggal_transaksi }}</td>
-        </tr>
-        <tr>
-            <td>Status</td>
-            <td>: {{ $transaksi->status_transaksi }}</td>
-        </tr>
-        <tr>
-            <td>Catatan</td>
-            <td>: {{ $transaksi->catatan ?? '-' }}</td>
-        </tr>
-    </table>
+    {{-- Judul Halaman --}}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="admin-page-title mb-1">Detail Transaksi</h1>
+            <p class="text-muted mb-0">
+                Informasi lengkap transaksi Fresh Clean Laundry.
+            </p>
+        </div>
 
-    <hr>
+        <a href="{{ url('/admin/transaksi') }}"
+           class="btn btn-outline-secondary">
+            Kembali
+        </a>
+    </div>
 
-    <h3>Rincian Layanan</h3>
+    {{-- Informasi Transaksi --}}
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>Nama Layanan</th>
-                <th>Jenis Harga</th>
-                <th>Berat (kg)</th>
-                <th>Jumlah Item</th>
-                <th>Kuota Paket</th>
-                <th>Berat Tambahan</th>
-                <th>Harga Satuan</th>
-                <th>Subtotal</th>
-            </tr>
-        </thead>
+            <h5 class="mb-4">Informasi Transaksi</h5>
 
-        <tbody>
-            @php
-                $total = 0;
-            @endphp
+            <div class="table-responsive">
+                <table class="table table-borderless align-middle mb-0">
 
-            @forelse ($detail as $data)
-                <tr>
-                    <td>{{ $data->nama_layanan }}</td>
-                    <td>{{ $data->jenis_harga }}</td>
-                    <td>{{ $data->berat_kg ?? '-' }}</td>
-                    <td>{{ $data->jumlah_item ?? '-' }}</td>
-                    <td>{{ $data->kuota_kg ?? '-' }}</td>
-                    <td>{{ $data->berat_tambahan_kg }}</td>
-                    <td>
-                        Rp{{ number_format($data->harga_satuan, 0, ',', '.') }}
-                    </td>
-                    <td>
-                        Rp{{ number_format($data->subtotal, 0, ',', '.') }}
-                    </td>
-                </tr>
+                    <tr>
+                        <th width="200">Kode Transaksi</th>
+                        <td>: {{ $transaksi->kode_transaksi }}</td>
+                    </tr>
 
-                @php
-                    $total += $data->subtotal;
-                @endphp
-            @empty
-                <tr>
-                    <td colspan="8">Belum ada rincian layanan.</td>
-                </tr>
-            @endforelse
-        </tbody>
+                    <tr>
+                        <th>Nama Pelanggan</th>
+                        <td>: {{ $transaksi->nama_pelanggan }}</td>
+                    </tr>
 
-        <tfoot>
-            <tr>
-                <th colspan="7">Total Transaksi</th>
-                <th>
-                    Rp{{ number_format($total, 0, ',', '.') }}
-                </th>
-            </tr>
-        </tfoot>
-    </table>
-</body>
-</html>
+                    <tr>
+                        <th>Admin</th>
+                        <td>: {{ $transaksi->username }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Tanggal Transaksi</th>
+                        <td>: {{ $transaksi->tanggal_transaksi }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td>: {{ $transaksi->status_transaksi }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Catatan</th>
+                        <td>: {{ $transaksi->catatan ?? '-' }}</td>
+                    </tr>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    {{-- Rincian Layanan --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <h5 class="mb-4">Rincian Layanan</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle admin-table mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Nama Layanan</th>
+                            <th>Jenis Harga</th>
+                            <th>Berat (kg)</th>
+                            <th>Jumlah Item</th>
+                            <th>Kuota Paket</th>
+                            <th>Berat Tambahan</th>
+                            <th>Harga Satuan</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @php
+                            $total = 0;
+                        @endphp
+
+                        @forelse ($detail as $data)
+
+                            <tr>
+                                <td>{{ $data->nama_layanan }}</td>
+                                <td>{{ $data->jenis_harga }}</td>
+                                <td>{{ $data->berat_kg ?? '-' }}</td>
+                                <td>{{ $data->jumlah_item ?? '-' }}</td>
+                                <td>{{ $data->kuota_kg ?? '-' }}</td>
+                                <td>{{ $data->berat_tambahan_kg ?? '-' }}</td>
+
+                                <td>
+                                    Rp{{ number_format($data->harga_satuan, 0, ',', '.') }}
+                                </td>
+
+                                <td>
+                                    Rp{{ number_format($data->subtotal, 0, ',', '.') }}
+                                </td>
+                            </tr>
+
+                            @php
+                                $total += $data->subtotal;
+                            @endphp
+
+                        @empty
+
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    Belum ada rincian layanan.
+                                </td>
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th colspan="7" class="text-end">
+                                Total Transaksi
+                            </th>
+
+                            <th>
+                                Rp{{ number_format($total, 0, ',', '.') }}
+                            </th>
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection

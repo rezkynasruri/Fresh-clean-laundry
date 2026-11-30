@@ -1,37 +1,99 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Pengguna</title>
-</head>
-<body>
-    <h1>Tambah Pengguna</h1>
+@extends('layouts.admin')
 
-    <form action="{{ url('/admin/pengguna') }}" method="POST">
-        @csrf
+@section('title', 'Tambah Pengguna')
+@section('page-heading', 'Data Pengguna')
 
-        <label>Username</label>
-        <input type="text" name="username">
+@section('content')
 
-        <br><br>
+<div class="container-fluid">
 
-        <label>Password</label>
-        <input type="password" name="password">
+    {{-- Judul Halaman --}}
+    <div class="mb-4">
+        <h1 class="admin-page-title mb-1">Tambah Pengguna</h1>
+        <p class="text-muted mb-0">
+            Buat akun pengguna baru Fresh Clean Laundry.
+        </p>
+    </div>
 
-        <br><br>
+    {{-- Form Tambah Pengguna --}}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
 
-        <label>Role</label>
-        <select name="role">
-            <option value="admin">Admin</option>
-            <option value="pelanggan">Pelanggan</option>
-        </select>
+            <form action="{{ url('/admin/pengguna') }}" method="POST">
+                @csrf
 
-        <br><br>
+                {{-- Username --}}
+                <div class="mb-3">
+                    <label for="username" class="form-label">
+                        Username
+                    </label>
 
-        <button type="submit">Simpan</button>
-    </form>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-control"
+                        value="{{ old('username') }}"
+                        required
+                    >
+                </div>
 
-    <a href="{{ url('/admin/pengguna') }}">Kembali</a>
-    
-</body>
-</html>
+                {{-- Password --}}
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+                {{-- Role --}}
+                <div class="mb-4">
+                    <label for="role" class="form-label">
+                        Role Pengguna
+                    </label>
+
+                    <select
+                        id="role"
+                        name="role"
+                        class="form-select"
+                        required
+                    >
+                        <option value="admin"
+                            {{ old('role') == 'admin' ? 'selected' : '' }}>
+                            Admin
+                        </option>
+
+                        <option value="pelanggan"
+                            {{ old('role') == 'pelanggan' ? 'selected' : '' }}>
+                            Pelanggan
+                        </option>
+                    </select>
+                </div>
+
+                {{-- Tombol --}}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-admin-primary">
+                        Simpan
+                    </button>
+
+                    <a href="{{ url('/admin/pengguna') }}"
+                       class="btn btn-outline-secondary">
+                        Kembali
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@endsection
