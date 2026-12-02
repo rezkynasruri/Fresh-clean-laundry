@@ -133,7 +133,7 @@ Route::middleware(['auth', 'pelanggan'])->prefix('pelanggan')->group(function ()
 
         // Hitung laundry yang masih aktif
         $jumlahAktif = $transaksi
-            ->whereIn('status', ['baru', 'diproses'])
+            ->whereIn('status_transaksi', ['baru', 'diproses'])
             ->count();
 
         // Hitung transaksi selesai
@@ -166,7 +166,7 @@ Route::middleware(['auth', 'pelanggan'])->prefix('pelanggan')->group(function ()
         $transaksi = $pelanggan
             ? DB::table('transaksi')
             ->where('id_pelanggan', $pelanggan->id_pelanggan)
-            ->whereIn('status', ['baru', 'diproses', 'selesai'])
+            ->whereIn('status_transaksi', ['baru', 'diproses', 'selesai'])
             ->get()
             : collect();
 

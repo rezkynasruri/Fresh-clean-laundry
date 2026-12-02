@@ -17,24 +17,35 @@ class DataPenggunaController extends Controller
 
         return view('admin.pengguna.index', compact('pengguna'));
     }
-        public function create()
-    {   
+
+    public function create()
+    {
         return view('admin.pengguna.create');
     }
+
     public function store(Request $request)
     {
-    $validated = $request->validate([
-        'username' => 'required|string|max:50|unique:users,username',
-        'password' => 'required|string|min:8',
-        'role' => 'required|in:admin,pelanggan',
-    ]);
+        $validated = $request->validate([
+            'username' => 'required|string|max:50|unique:users,username',
+            'password' => 'required|string|min:8',
+            'role' => 'required|in:admin,pelanggan',
+        ]);
 
-    DB::table('users')->insert([
-        'username' => $validated['username'],
-        'password' => Hash::make($validated['password']),
-        'role' => $validated['role'],
-    ]);
+        DB::transaction(function () use ($validated) {
+            $idUser = DB::table('users')->insertGetId([
+                'username' => $validated['username'],
+                'password' => Hash::make($validated['password']),
+                'role' => $validated['role'],
+            ]);
 
-    return redirect('/admin/pengguna');
+            if ($validated['role'] === 'pelanggan') {
+                DB::table('pelanggan')->insert([
+                    'id_user' => $idUser,
+                    'nama_pelanggan' => $validated['username'],
+                ]);
+            }
+        });
+
+        return redirect('/admin/pengguna');
     }
 }

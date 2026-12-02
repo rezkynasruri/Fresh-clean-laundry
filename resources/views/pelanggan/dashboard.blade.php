@@ -43,7 +43,7 @@
                     <h3>{{ $transaksiTerbaru->kode_transaksi }}</h3>
 
                     <span class="badge-status">
-                        {{ ucfirst($transaksiTerbaru->status) }}
+                        {{ $transaksiTerbaru->status_transaksi }}
                     </span>
                 </div>
 
@@ -89,7 +89,7 @@
 
                                 <td>
                                     <span class="badge-status">
-                                        {{ ucfirst($item->status) }}
+                                       {{ $item->status_transaksi }}
                                     </span>
                                 </td>
                             </tr>
