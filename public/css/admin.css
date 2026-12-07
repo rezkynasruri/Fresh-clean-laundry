@@ -82,7 +82,7 @@
 
 .btn-admin-primary:hover {
     background-color: var(--fc-turquoise);
-    color: var(--fc-navy);
+    color: var(--fc-blue);
 }
 
 /* Kartu Dashboard */

@@ -21,7 +21,7 @@
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-body">
                     <h6 class="text-muted">Total Pelanggan</h6>
-                    <h3>0</h3>
+                    <h3>{{ $totalPelanggan }}</h3>
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-body">
                     <h6 class="text-muted">Total Layanan</h6>
-                    <h3>0</h3>
+                    <h3>{{ $totalLayanan }}</h3>
                 </div>
             </div>
         </div>
@@ -39,7 +39,7 @@
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-body">
                     <h6 class="text-muted">Total Transaksi</h6>
-                    <h3>0</h3>
+                    <h3>{{ $totalTransaksi }}</h3>
                 </div>
             </div>
         </div>
@@ -48,7 +48,7 @@
             <div class="card shadow-sm border-0 h-100">
                 <div class="card-body">
                     <h6 class="text-muted">Transaksi Berjalan</h6>
-                    <h3>0</h3>
+                    <h3>{{ $transaksiBerjalan }}</h3>
                 </div>
             </div>
         </div>
@@ -76,21 +76,43 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>TRX-001</td>
-                            <td>Andi</td>
-                            <td>
-                                <span class="badge bg-success">Selesai</span>
-                            </td>
-                        </tr>
+                        @forelse ($transaksiTerbaru as $item)
+                            <tr>
+                                <td>
+                                    {{ $item->kode_transaksi }}
+                                </td>
 
-                        <tr>
-                            <td>TRX-002</td>
-                            <td>Budi</td>
-                            <td>
-                                <span class="badge bg-warning text-dark">Proses</span>
-                            </td>
-                        </tr>
+                                <td>
+                                    {{ $item->nama_pelanggan }}
+                                </td>
+
+                                <td>
+                                    @if ($item->status_transaksi === 'selesai')
+                                        <span class="badge bg-success">
+                                            Selesai
+                                        </span>
+                                    @elseif ($item->status_transaksi === 'dibatalkan')
+                                        <span class="badge bg-danger">
+                                            Dibatalkan
+                                        </span>
+                                    @elseif ($item->status_transaksi === 'baru')
+                                        <span class="badge bg-secondary">
+                                            Baru
+                                        </span>
+                                    @else
+                                        <span class="badge bg-warning text-dark">
+                                            {{ ucfirst($item->status_transaksi) }}
+                                        </span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">
+                                    Belum ada transaksi.
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
 
                 </table>

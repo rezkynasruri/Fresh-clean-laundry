@@ -14,24 +14,25 @@ use App\Http\Controllers\Admin\ProsesLaundryController;
 use App\Http\Controllers\Admin\LaporanController;
 
 // ==================================================
-// HALAMAN UTAMA
+// HALAMAN UTAMA & AUTENTIKASI (DILINDUNGI RATE LIMITER)
 // ==================================================
 
-Route::get('/', function () {
-    return view('welcome');
+// Perisai halaman publik (maksimal 30 request per menit)
+Route::middleware('throttle:publik')->group(function () {
+    Route::get('/', function () {
+        return view('welcome');
+    });
+
+    Route::get('/login', [LoginController::class, 'showLogin'])
+        ->middleware('guest')
+        ->name('login');
 });
 
 
-// ==================================================
-// AUTENTIKASI
-// ==================================================
 
-// Menampilkan halaman login
-Route::get('/login', [LoginController::class, 'showLogin'])
-    ->name('login');
-
-// Memproses username dan password
+// Perisai ketat khusus proses login (maksimal 5x percobaan per menit)
 Route::post('/login', [LoginController::class, 'login'])
+    ->middleware('throttle:login-ketat')
     ->name('login.process');
 
 // Mengakhiri sesi login
@@ -43,14 +44,36 @@ Route::post('/logout', [LoginController::class, 'logout'])
 // ROUTE ADMIN
 // ==================================================
 
-// Semua route di dalam grup ini hanya bisa diakses admin.
-// Prefix /admin membuat URL diawali dengan /admin.
-
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     // DASHBOARD ADMIN
     Route::get('/dashboard', function () {
-        return view('admin.dashboard');
+        $totalPelanggan = DB::table('pelanggan')->count();
+        $totalLayanan = DB::table('layanan')->count();
+        $totalTransaksi = DB::table('transaksi')->count();
+
+        $transaksiBerjalan = DB::table('transaksi')
+            ->whereIn('status_transaksi', ['baru', 'diproses'])
+            ->count();
+
+        $transaksiTerbaru = DB::table('transaksi')
+            ->join('pelanggan', 'transaksi.id_pelanggan', '=', 'pelanggan.id_pelanggan')
+            ->select(
+                'transaksi.kode_transaksi',
+                'transaksi.status_transaksi',
+                'pelanggan.nama_pelanggan'
+            )
+            ->orderByDesc('transaksi.id_transaksi')
+            ->limit(5)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'totalPelanggan',
+            'totalLayanan',
+            'totalTransaksi',
+            'transaksiBerjalan',
+            'transaksiTerbaru'
+        ));
     })->name('admin.dashboard');
 
 
@@ -108,22 +131,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 // ROUTE PELANGGAN
 // ==================================================
 
-// Hanya pengguna yang sudah login DAN memiliki role pelanggan
-// yang dapat mengakses seluruh halaman di dalam grup ini.
-//
-// Prefix /pelanggan membuat URL diawali dengan /pelanggan.
-
 Route::middleware(['auth', 'pelanggan'])->prefix('pelanggan')->group(function () {
 
     // DASHBOARD PELANGGAN
     Route::get('/dashboard', function () {
 
-        // Cari data pelanggan berdasarkan akun yang sedang login
         $pelanggan = DB::table('pelanggan')
             ->where('id_user', Auth::id())
             ->first();
 
-        // Ambil transaksi milik pelanggan tersebut
         $transaksi = $pelanggan
             ? DB::table('transaksi')
             ->where('id_pelanggan', $pelanggan->id_pelanggan)
@@ -131,17 +147,14 @@ Route::middleware(['auth', 'pelanggan'])->prefix('pelanggan')->group(function ()
             ->get()
             : collect();
 
-        // Hitung laundry yang masih aktif
         $jumlahAktif = $transaksi
             ->whereIn('status_transaksi', ['baru', 'diproses'])
             ->count();
 
-        // Hitung transaksi selesai
         $jumlahSelesai = $transaksi
-            ->where('status', 'selesai')
+            ->where('status_transaksi', 'selesai')
             ->count();
 
-        // Ambil transaksi terbaru
         $transaksiTerbaru = $transaksi->first();
 
         return view('pelanggan.dashboard', compact(
@@ -154,9 +167,6 @@ Route::middleware(['auth', 'pelanggan'])->prefix('pelanggan')->group(function ()
 
 
     // LAUNDRY SAYA
-    // Mengambil data pelanggan berdasarkan akun yang sedang login.
-    // Setelah itu, mengambil transaksi milik pelanggan tersebut.
-
     Route::get('/laundry', function () {
 
         $pelanggan = DB::table('pelanggan')
@@ -175,9 +185,6 @@ Route::middleware(['auth', 'pelanggan'])->prefix('pelanggan')->group(function ()
 
 
     // RIWAYAT TRANSAKSI
-    // Mengambil seluruh transaksi milik pelanggan.
-    // Data diurutkan dari transaksi terbaru.
-
     Route::get('/riwayat', function () {
 
         $pelanggan = DB::table('pelanggan')
@@ -196,8 +203,6 @@ Route::middleware(['auth', 'pelanggan'])->prefix('pelanggan')->group(function ()
 
 
     // PROFIL PELANGGAN
-    // Mengambil informasi profil yang terhubung dengan akun login.
-
     Route::get('/profil', function () {
 
         $pelanggan = DB::table('pelanggan')
